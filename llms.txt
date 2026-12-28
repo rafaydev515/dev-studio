@@ -1,0 +1,5 @@
+# Rafay Dev Studio
+> WhatsApp booking websites and portfolios for local businesses in UAE and Europe. From AED 199 / EUR 99. Free preview first, pay only if you like it.
+- Live client: Step & Style Cleaning (UAE) https://stepnstylecleaning.web.app
+- Instagram: https://www.instagram.com/rafaydev.studio
+- Services: booking page, portfolio, AI WhatsApp chatbot from AED 399, care AED 19/mo

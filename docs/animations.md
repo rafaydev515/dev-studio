@@ -17,3 +17,6 @@ Patterns studied from reference, rebuilt original. Easing default cubic-bezier(.
 | 3D work tilt | mousemove | perspective900 rotateY±5 rotateX∓4 | reset on leave |
 | FAQ/CTA/footer glass | reveal | .7s | backdrop blur16 |
 Snippets: see index.html style/script (search stag, cord, preview, wcard tilt, ring, marquee, reveal, loader). Copy tokens: --gold, --deep; change per brand.
+
+## Added 2026-12-28 comparison pass
+Scrollspy side-index + nav, animated counters (rAF easeOutCubic 1.1s), header shrink on scroll, marquee pause-on-hover, names/divider marquees, polaroid hover straighten, flagship device tabs (max-width .55s) + floating glass callouts, services hover-expand desktop, staggered reveals (IO .05), back-to-top + DM FAB, scroll cue.
