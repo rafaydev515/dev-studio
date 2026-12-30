@@ -17,3 +17,6 @@ Studied 2026-12-28 via browser (desktop screenshots, all sections) + text fetch.
 ## System
 Type: heavy grotesque display tight, italic serif accent, uppercase mono eyebrows. Pills everywhere, 20-28px card radii, glass blur, hairlines, alternating bands, 120px rhythm, numbered /02 markers, scroll reveals, marquees, hover lifts. Reduced-motion respected.
 Colours OURS: navy #062a4d/#041e38, gold #d4a017/#ffd21f accent sparingly, cream-light #f7f3ea bands, ink #101828.
+
+## Design upgrade 2026-12-30
+Rafay list applied: visual hierarchy, 12-column grid, modular type scale, one accent (gold), WebGL hero shader, staggered reveal, scroll-linked motion (progress + parallax), micro-interactions, colour blocking (navy/cream/gold), oversized display type, depth layering (interpreted from "depth clearing"), scroll parallax, cinematic lighting (interpreted from "cinematic lightning"). Shared system in index.html + build_subpages.py CSS/JS (marker RDS-DESIGN-2026-12-30); subpages inherit tokens/grid/type/accent/reveal/parallax/WebGL page-hero. No new dependencies, CSP meta added, JSON-LD stray-script bug fixed, build_subpages.py f-string brace bug fixed.

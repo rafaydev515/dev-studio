@@ -20,3 +20,16 @@ Snippets: see index.html style/script (search stag, cord, preview, wcard tilt, r
 
 ## Added 2026-12-28 comparison pass
 Scrollspy side-index + nav, animated counters (rAF easeOutCubic 1.1s), header shrink on scroll, marquee pause-on-hover, names/divider marquees, polaroid hover straighten, flagship device tabs (max-width .55s) + floating glass callouts, services hover-expand desktop, staggered reveals (IO .05), back-to-top + DM FAB, scroll cue.
+
+## Design upgrade 2026-12-30 (Rafay list)
+| Pattern | Implementation | Reuse notes |
+|---|---|---|
+| 12-col grid + type scale | CSS tokens --fs-*/--sp-*, repeat(12,1fr) layouts, spans per section, collapse ≤900px | search RDS-DESIGN-2026-12-30 |
+| One accent | gold only; navy/cream neutrals; WA green + traffic dots removed | --accent/--accent-bright/--accent-ink |
+| WebGL hero | vanilla fragment shader canvas #glhero, gold light sweep/glow/vignette, theme uniform, DPR≤1.5 ×0.42 res, 30fps cap, idle start, pause offscreen/hidden, reduced-motion single frame/static, no-WebGL fallback removes canvas | no deps/secrets |
+| Cinematic lighting | shader sweep + radial gold key light + vignette, blend screen dark / multiply light | contrast checked both themes |
+| Colour blocking | navy/cream/gold bands, gold divider + gold quote block, gold stats | |
+| Depth layering | z-stack bg→shader→gradient→content→cord, 3 shadow tokens, glass | "depth clearing" interpreted as depth layering |
+| Scroll-linked + parallax | gold progress bar, rAF passive, translate property (composes with transform) on hero bg/polaroids/mock/quote/steps/marquee figures, clamped ±46px | reduced-motion off |
+| Staggered reveal | IO reveal, --d by sibling index ×0.09s | |
+| Micro-interactions | magnetic buttons (fine pointer), arrow rotate, nav underline, card lift, accordion + rotate, chip/tag lift, footer link slide, press scale | touch-safe, no hover-only essentials |
