@@ -503,3 +503,18 @@ footer{background:linear-gradient(160deg,#062a4d,#041e38)}
 .merged .cards>.glass{grid-column:span 4}@media(max-width:900px){.merged .cards>.glass{grid-column:span 12}.merged .icon{width:44px;height:44px;margin-bottom:10px}}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 2026-12-31 contrast fix: .steps/.glass reused across dark and light sections.
+   Early .steps li{background:#fff} (process cards) leaked into the dark CTA,
+   making white text invisible on white; .glass p white leaked into light .merged. */
+.cta .steps{color:#fff}
+.cta .steps li{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.14);border-radius:0;padding:16px 0;color:#fff}
+.cta .steps li:last-child{border-bottom:0}
+.cta .steps strong{color:#fff}
+.cta .steps li span{color:rgba(255,255,255,.82)!important}
+ol.steps{background:transparent;border:0;padding:0;backdrop-filter:none}
+ol.steps li{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;color:var(--ink)}
+.merged .glass{background:#fff;border-color:var(--line);color:var(--ink)}
+.merged .glass p{color:var(--mut)}
+.merged .glass .num{color:var(--accent-ink)}
+.merged .glass .tags span{border-color:var(--line);color:var(--ink)}
