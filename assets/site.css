@@ -525,3 +525,19 @@ ol.steps li{background:#fff;border:1px solid var(--line);border-radius:24px;padd
    WhatsApp FAB white icon on gold was 1.45; use deep like the other FABs. */
 html .btn.ghost.dark{background:transparent;background-image:none;color:var(--ink);border-color:var(--line)}
 #fab a.wa{color:var(--deep)}
+
+/* audit fixes 2027-01-02 */
+#loader{display:none!important}
+.reveal{opacity:1;transform:none}
+html.js .reveal{opacity:0;transform:translateY(26px)}
+html.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none}}
+:root{--accent-ink:#8a6200}
+section:not(.dark):not(.cta):not(.flag) .idx,section:not(.dark):not(.cta):not(.flag) .num,section:not(.dark):not(.cta):not(.flag) .row .n,.wcard .idx,.card .num{color:#8a6200}
+html[data-theme="light"] .eyebrow{color:#8a6200}
+html[data-theme="light"] .dark .eyebrow,html[data-theme="light"] .cta .eyebrow,html[data-theme="light"] .hero .eyebrow,html[data-theme="light"] .phero .eyebrow,html[data-theme="light"] .flag .eyebrow{color:var(--accent-bright)}
+.rowtitle{font-size:clamp(20px,3vw,30px);letter-spacing:-.02em;font-weight:800;flex:1;text-align:left}
+.founder{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center}
+.founder img{width:280px;height:280px;object-fit:cover;border-radius:26px}
+@media(max-width:768px){.founder{grid-template-columns:1fr}.founder img{width:200px;height:200px}}
+@media(max-width:400px){header .btn{display:none}header{gap:6px;padding:8px 10px}header .brand{font-size:13px}header .brand img{width:30px;height:30px}#themetoggle{width:36px;height:36px}#menubtn{width:44px;height:44px}}

@@ -14,7 +14,7 @@ const faqs=[["How fast is the free preview?","Usually within 48 hours of getting
 ["What do you need from me?","Business name, services, prices, area, WhatsApp number and any photos or logo you have."],
 ["Can I change prices later?","Yes. Small changes are covered in the care plan, or quoted before we start."],
 ["How do I pay?","Bank transfer after you approve the preview. No payment before you see it."]];
-function accordion(el,items,price){el.innerHTML=items.map((s,i)=>`<div class="row${i?'':' open'}"><button aria-expanded="${!i}"><span class="n">0${i+1}</span><h3>${s[0]}</h3>${price?`<span class="price">${s[1]}</span>`:''}<span class="pm">${i?'+':'−'}</span></button><div class="body">${price?s[2]:s[1]}</div></div>`).join("");
+function accordion(el,items,price){el.innerHTML=items.map((s,i)=>`<div class="row${i?'':' open'}"><button aria-expanded="${!i}" aria-controls="${el.id}-panel-${i}"><span class="n">0${i+1}</span><span class="rowtitle">${s[0]}</span>${price?`<span class="price">${s[1]}</span>`:''}<span class="pm">${i?'+':'−'}</span></button><div class="body" id="${el.id}-panel-${i}">${price?s[2]:s[1]}</div></div>`).join("");
 el.querySelectorAll(".row button").forEach(b=>b.onclick=()=>{const r=b.parentElement,o=r.classList.contains("open");el.querySelectorAll(".row").forEach(x=>{x.classList.remove("open");x.querySelector(".pm").textContent="+";x.querySelector("button").setAttribute("aria-expanded","false")});if(!o){r.classList.add("open");r.querySelector(".pm").textContent="−";b.setAttribute("aria-expanded","true")}})}
 const ai=[["WhatsApp AI Chatbot","from AED 399 + 99/mo","Answers price and service questions from your fixed price list, sends work pictures, and hands over to you whenever a customer asks for a human."],
 ["Booking Automation","from AED 399 + 99/mo","Checks your live availability before confirming, holds the slot while the customer decides, and sends a reminder before the appointment."],
@@ -24,7 +24,7 @@ const ai=[["WhatsApp AI Chatbot","from AED 399 + 99/mo","Answers price and servi
 accordion(acc,svc,true);accordion(faqacc,faqs,false);
 const imgs=[["assets/step.webp","Step & Style · Live"],["assets/proj-mariyoozz.webp","Mariyoozz · Demo"],["assets/proj-jts.webp","JTS Repair · Demo"],["assets/proj-photography.webp","Photography · Demo"]];
 track.innerHTML=[...imgs,...imgs,...imgs].map(([s,label])=>`<figure><img src="${s}" width="800" height="500" loading="lazy" alt="${label} website screenshot"><figcaption>${label}</figcaption></figure>`).join("");
-addEventListener("load",()=>setTimeout(()=>loader.classList.add("done"),450));
+
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.05,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
@@ -58,7 +58,6 @@ document.querySelectorAll(".glass, .wcard, .row, .polaroids figure, .grid4 > div
 // device tabs
 (()=>{const mock=document.getElementById("mock"),img=document.getElementById("mockimg"),label=document.getElementById("devlabel");if(!mock||!img)return;new Image().src=img.dataset.mobile;document.querySelectorAll(".devtabs button").forEach(b=>b.onclick=()=>{const mobile=b.dataset.dev==="mobile";document.querySelectorAll(".devtabs button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});mock.classList.add("switching");setTimeout(()=>{mock.classList.toggle("mobile",mobile);img.src=mobile?img.dataset.mobile:img.dataset.desktop;img.alt="Step and Style Cleaning live website — "+(mobile?"mobile":"desktop")+" view";if(label)label.textContent=mobile?"Mobile preview · phone layout":"Desktop preview · wide layout";requestAnimationFrame(()=>mock.classList.remove("switching"))},180)})})();
 // desktop hover-expand services (reference pattern), click still works
-if(matchMedia("(hover:hover)").matches)document.querySelectorAll("#acc .row").forEach(r=>r.addEventListener("mouseenter",()=>{if(!r.classList.contains("open"))r.querySelector("button").click()}));
 
 // button colour follows section theme on scroll (IntersectionObserver, no hover needed)
 (()=>{const secs=[...document.querySelectorAll('section,footer,.divider')];if(!secs.length)return;

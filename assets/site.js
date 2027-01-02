@@ -16,7 +16,6 @@ if(tb)tb.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--d',(i%4)*.08+'s');io.observe(el)});
 document.querySelectorAll('.row>button').forEach(b=>b.onclick=()=>{const r=b.parentElement,o=r.classList.contains('open');r.closest('.acc').querySelectorAll('.row').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!o){r.classList.add('open');b.setAttribute('aria-expanded','true')}});
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.acc .row').forEach(r=>r.addEventListener('mouseenter',()=>{if(!r.classList.contains('open'))r.querySelector('button').click()}));
 (()=>{const secs=[...document.querySelectorAll('section,footer')];const dark=el=>el.classList.contains('dark')||el.classList.contains('phero')||el.tagName==='FOOTER';
 secs.forEach(el=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.body.classList.toggle('on-light',!dark(e.target))}),{rootMargin:'-45% 0px -50% 0px'}).observe(el))})();
 document.querySelectorAll('.wcard').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*6}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')});

@@ -1,1 +1,1 @@
-try{document.documentElement.dataset.theme=localStorage.getItem('rds-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}
+document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('rds-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}
