@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron Corner Café — Concept Demo by Rafay Dev Studio</title>
+<meta name="description" content="Concept demo website by Rafay Dev Studio for a UAE · Abu Dhabi business. Sample prices, not a real client site.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="Saffron Corner Café — Concept Demo">
+<meta property="og:description" content="Concept demo by Rafay Dev Studio. Not a client site; sample prices only.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.55;color:#17202b;background:#f7f4ee}
+:root{--accent:#e08a2e;--deep:#2a1608}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.conceptbar{background:var(--deep);color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+.conceptbar b{color:var(--accent)}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(14px);color:#fff}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font-weight:800;font-size:20px}.brand span{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--accent);color:#10151c;font-weight:700;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff88}
+.btn.darkghost{background:transparent;color:var(--deep);border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#000000b8 0%,#00000066 55%,#00000022 100%)}
+.hero .wrap{position:relative;z-index:2;padding:72px 20px 84px}
+.hero canvas{z-index:1}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--accent);font-weight:700}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.04;margin:14px 0;max-width:12ch}
+.hero p{font-size:clamp(17px,2.4vw,21px);max-width:52ch;color:#eef2f6}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+section{padding:64px 0}.alt{background:#fff}
+h2{font-size:clamp(28px,4.5vw,44px);margin:0 0 8px;color:var(--deep)}
+.lead{color:#46536a;max-width:60ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+.tab{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--deep);background:transparent;color:var(--deep);font-weight:700;cursor:pointer;font-size:16px}
+.tab[aria-selected="true"]{background:var(--deep);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{grid-column:span 12;background:#fff;border:1px solid #e3ddd2;border-radius:20px;padding:22px;box-shadow:0 10px 30px #00000010}
+@media(min-width:700px){.card{grid-column:span 6}}
+@media(min-width:1024px){.card{grid-column:span 4}}
+.card h3{margin:0 0 6px;font-size:20px;color:var(--deep)}
+.price{font-size:26px;font-weight:800;color:var(--deep)}.price small{font-size:13px;color:#68738a;font-weight:600}
+.card .btn{margin-top:14px}
+.sample{font-size:13px;color:#68738a}
+form{background:#fff;border-radius:24px;padding:26px;box-shadow:0 16px 44px #00000014;border:1px solid #e3ddd2}
+.fgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.fgrid{grid-template-columns:1fr 1fr}.full{grid-column:span 2}}
+label{font-weight:700;display:block;margin-bottom:6px;color:var(--deep)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:2px solid #c9cfda;border-radius:12px;font-size:16px;background:#fff;color:#17202b}
+.err{color:#b00020;font-size:14px;min-height:20px;margin-top:4px;font-weight:600}
+[aria-invalid="true"]{border-color:#b00020}
+.privacy{font-size:14px;color:#46536a;background:#f7f4ee;border-radius:12px;padding:12px 14px}
+footer{background:var(--deep);color:#dfe7ef;padding:44px 0 110px}
+footer a{color:var(--accent)}
+.stickybar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:10px;background:#fffffff2;border:1px solid #e3ddd2;border-radius:18px;padding:10px;box-shadow:0 14px 40px #00000030}
+.stickybar a{flex:1}
+.stickybar.show{display:flex}
+@media(min-width:900px){.stickybar{display:none!important}footer{padding-bottom:44px}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero canvas{display:none}}
+@media(max-width:380px){h1{font-size:36px}.btn{padding:10px 16px}}
+</style></head><body>
+<div class="conceptbar">CONCEPT DEMO by <b>Rafay Dev Studio</b> — not a real business. Sample prices only.</div>
+<header><div class="wrap hrow"><div class="brand">Saffron Corner <span>Café</span></div>
+<a class="btn" href="#book">Book</a></div></header>
+<div class="hero" id="hero"><img class="bg" src="../assets/cafe.webp" alt="" fetchpriority="high"><canvas id="gl" aria-hidden="true"></canvas>
+<div class="wrap"><div class="kicker">UAE · Abu Dhabi · Concept</div><h1>Fresh bakes, one tap to order.</h1><p>Menu, cakes and today&#x27;s specials in one link — order or reserve a table on WhatsApp.</p>
+<div class="ctas"><a class="btn" href="#book">Book on WhatsApp</a><a class="btn ghost" href="#services">View services</a></div></div></div>
+<section id="services"><div class="wrap"><h2>Services &amp; sample prices</h2>
+<p class="lead">Sample menu prices in AED for this concept only — a real café&#x27;s own menu replaces them.</p>
+<div class="tabs" role="tablist" aria-label="Service categories"><button class="tab" role="tab" aria-selected="true">Breakfast</button><button class="tab" role="tab" aria-selected="false">Mains</button><button class="tab" role="tab" aria-selected="false">Cakes</button></div><div class="panel" role="tabpanel" ><div class="grid"><article class="card reveal"><h3>Shakshuka &amp; sourdough</h3><div class="price">AED 42 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s0">Book this</a></article><article class="card reveal"><h3>Saffron pancakes</h3><div class="price">AED 38 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s1">Book this</a></article><article class="card reveal"><h3>Arabic breakfast platter</h3><div class="price">AED 65 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s2">Book this</a></article></div></div><div class="panel" role="tabpanel" hidden><div class="grid"><article class="card reveal"><h3>Grilled chicken plate</h3><div class="price">AED 55 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s3">Book this</a></article><article class="card reveal"><h3>Lamb machboos</h3><div class="price">AED 68 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s4">Book this</a></article><article class="card reveal"><h3>Halloumi salad bowl</h3><div class="price">AED 44 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s5">Book this</a></article></div></div><div class="panel" role="tabpanel" hidden><div class="grid"><article class="card reveal"><h3>Pistachio rose cake</h3><div class="price">AED 180 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s6">Book this</a></article><article class="card reveal"><h3>Date &amp; walnut cake</h3><div class="price">AED 150 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s7">Book this</a></article><article class="card reveal"><h3>Custom celebration cake</h3><div class="price">AED 250 <small>sample price</small></div><a class="btn darkghost" href="#book" data-book="s8">Book this</a></article></div></div></div></section>
+<section><div class="wrap"><h2>How it works</h2><div class="grid">
+<article class="card reveal"><h3>1 · Pick a service</h3><p>Clear sample prices up front — no surprises, no phone tag.</p></article>
+<article class="card reveal"><h3>2 · Send one message</h3><p>The form fills WhatsApp for you: service, size, date and your number.</p></article>
+<article class="card reveal"><h3>3 · Get confirmed</h3><p>The business replies on WhatsApp to confirm your slot.</p></article>
+</div></div></section>
+<section class="alt" id="book"><div class="wrap"><h2>Book in one message</h2>
+<p class="lead">Fill this in and WhatsApp opens with everything ready to send. In this concept it messages Rafay Dev Studio, not a real business.</p>
+<form id="bookForm" novalidate><div class="fgrid">
+<div><label for="service">Service</label><select id="service"><option value="s0">Shakshuka &amp; sourdough — AED 42 (sample)</option><option value="s1">Saffron pancakes — AED 38 (sample)</option><option value="s2">Arabic breakfast platter — AED 65 (sample)</option><option value="s3">Grilled chicken plate — AED 55 (sample)</option><option value="s4">Lamb machboos — AED 68 (sample)</option><option value="s5">Halloumi salad bowl — AED 44 (sample)</option><option value="s6">Pistachio rose cake — AED 180 (sample)</option><option value="s7">Date &amp; walnut cake — AED 150 (sample)</option><option value="s8">Custom celebration cake — AED 250 (sample)</option></select></div>
+<div id="sizeWrap"><label for="size">Guests / cake size</label><select id="size"></select></div>
+<div><label for="name">Your name *</label><input id="name" autocomplete="name" maxlength="60" aria-describedby="nameErr"><div class="err" id="nameErr" role="alert"></div></div>
+<div><label for="phone">Phone / WhatsApp *</label><input id="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phoneErr"><div class="err" id="phoneErr" role="alert"></div></div>
+<div><label for="date">Preferred date</label><input id="date" type="date"></div>
+<div><label for="notes">Notes</label><input id="notes" maxlength="300" placeholder="Anything we should know?"></div>
+<div class="full privacy">Privacy: this concept form stores nothing and sends nothing by itself. Your details only go into the WhatsApp message you choose to send.</div>
+<div class="full"><button class="btn" type="submit">Send booking on WhatsApp</button>
+<p id="success" role="status" style="font-weight:700;color:var(--deep)"></p></div>
+</div></form></div></section>
+<footer><div class="wrap"><p><b>Saffron Corner Café</b> — concept demo. UAE · Abu Dhabi.</p>
+<p>Built by <a href="https://rafaydev515.github.io/dev-studio/">Rafay Dev Studio</a>. Want one like this for your business?
+<a href="https://wa.me/923489623499?text=SITE — I want a website like the Saffron Corner Café concept demo">Message us on WhatsApp</a>.</p>
+<p class="sample">No real business, prices, reviews or claims are shown on this page.</p></div></footer>
+<div class="stickybar" id="stickybar"><a class="btn" href="#book">WhatsApp booking</a><a class="btn darkghost" href="#services">Services</a></div>
+<script>
+const SERVICES={"s0": {"name": "Shakshuka & sourdough", "price": "AED 42", "sizes": []}, "s1": {"name": "Saffron pancakes", "price": "AED 38", "sizes": []}, "s2": {"name": "Arabic breakfast platter", "price": "AED 65", "sizes": ["For 1", "For 2", "Family"]}, "s3": {"name": "Grilled chicken plate", "price": "AED 55", "sizes": []}, "s4": {"name": "Lamb machboos", "price": "AED 68", "sizes": []}, "s5": {"name": "Halloumi salad bowl", "price": "AED 44", "sizes": []}, "s6": {"name": "Pistachio rose cake", "price": "AED 180", "sizes": ["0.5 kg", "1 kg", "2 kg"]}, "s7": {"name": "Date & walnut cake", "price": "AED 150", "sizes": ["0.5 kg", "1 kg", "2 kg"]}, "s8": {"name": "Custom celebration cake", "price": "AED 250", "sizes": ["1 kg", "2 kg", "3 kg+"]}};
+const $=s=>document.querySelector(s);
+// tabs
+document.querySelectorAll('.tab').forEach((t,i)=>{t.addEventListener('click',()=>selectTab(i));
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+3)%3;selectTab(n);document.querySelectorAll('.tab')[n].focus();}});});
+function selectTab(i){document.querySelectorAll('.tab').forEach((t,j)=>t.setAttribute('aria-selected',j===i?'true':'false'));
+ document.querySelectorAll('.panel').forEach((p,j)=>p.hidden=j!==i);}
+// size field driven by service
+const svc=$('#service'),sizeWrap=$('#sizeWrap'),size=$('#size');
+function syncSize(){const s=SERVICES[svc.value];const opts=s?s.sizes:[];
+ if(!opts.length){sizeWrap.hidden=true;size.innerHTML='';return;}
+ sizeWrap.hidden=false;size.innerHTML=opts.map(o=>`<option>${o}</option>`).join('');}
+svc.addEventListener('change',syncSize);syncSize();
+document.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{svc.value=b.dataset.book;syncSize();}));
+// validation + WhatsApp
+function setErr(id,msg){const e=$('#'+id+'Err'),f=$('#'+id);e.textContent=msg;f.setAttribute('aria-invalid',msg?'true':'false');return !msg;}
+$('#bookForm').addEventListener('submit',ev=>{ev.preventDefault();syncSize();
+ const name=$('#name').value.trim(),phone=$('#phone').value.trim();
+ let ok=setErr('name',name.length>=2?'':'Please enter your name.');
+ ok=setErr('phone',/^\+?[0-9][0-9 \-]{6,17}$/.test(phone)?'':'Please enter a valid phone / WhatsApp number.')&&ok;
+ if(!ok){document.querySelector('[aria-invalid="true"]').focus();return;}
+ const s=SERVICES[svc.value];
+ const lines=[`Hi, I saw the ${document.title.split('—')[0].trim()} concept demo by Rafay Dev Studio.`,
+  `Service: ${s.name} (sample ${s.price})`];
+ if(!sizeWrap.hidden&&size.value)lines.push(`Size: ${size.value}`);
+ if($('#date').value)lines.push(`Preferred date: ${$('#date').value}`);
+ lines.push(`Name: ${name}`,`Phone: ${phone}`);
+ const notes=$('#notes').value.trim().slice(0,300);if(notes)lines.push(`Notes: ${notes}`);
+ $('#success').textContent='Opening WhatsApp with your booking details…';
+ window.open('https://wa.me/923489623499?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+// sticky bar: one shared rule — hidden over hero, booking, footer
+const bar=$('#stickybar');const zones=['#hero','#book','footer'].map(s=>$(s));let visible=new Set();
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target));
+ bar.classList.toggle('show',visible.size===0);},{threshold:.12});
+zones.forEach(z=>z&&io.observe(z));
+// reveal once, staggered
+const rio=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.transitionDelay=(i%3)*80+'ms';e.target.classList.add('in');rio.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>rio.observe(el));
+// WebGL shimmer, static fallback = hero photo/colour
+(function(){const c=$('#gl');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const gl=c.getContext('webgl');if(!gl)return;
+ const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+ const fs='precision mediump float;uniform float t;uniform vec2 r;void main(){vec2 u=gl_FragCoord.xy/r;float w=sin((u.x+u.y)*9.+t*.7)*.5+.5;float v=sin(u.x*14.-t*.5)*.5+.5;gl_FragColor=vec4(vec3(w*v*.35),.35);}';
+ function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const t0=performance.now();let run=true;
+ new IntersectionObserver(es=>run=es[0].isIntersecting).observe(c);
+ (function frame(){requestAnimationFrame(frame);if(!run||document.hidden)return;
+  c.width=c.clientWidth/2;c.height=c.clientHeight/2;gl.viewport(0,0,c.width,c.height);
+  gl.uniform1f(gl.getUniformLocation(pr,'t'),(performance.now()-t0)/1000);
+  gl.uniform2f(gl.getUniformLocation(pr,'r'),c.width,c.height);gl.drawArrays(gl.TRIANGLES,0,3);})();})();
+</script></body></html>
